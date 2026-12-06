@@ -23,8 +23,11 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       # withastro/action installiert Abhängigkeiten, baut (astro build) und
-      # lädt das Ergebnis als Pages-Artefakt hoch.
+      # lädt das Ergebnis als Pages-Artefakt hoch. Node 22 erzwingen — die
+      # Action baut sonst mit Node 20, das aktuelle Astro verlangt aber ≥ 22.23.
       - uses: withastro/action@v3
+        with:
+          node-version: 22
 
   deploy:
     needs: build
