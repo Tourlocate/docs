@@ -1,27 +1,36 @@
 ---
 title: Schnellstart mit Portainer (Schritt für Schritt)
-description: Eine neue Instanz auf eigener Domain in Portainer aufsetzen — aus Git gebaut, ohne Datei-Editieren.
+description: Eine neue Instanz auf eigener Domain in Portainer aufsetzen — per Git-Build oder per fertigem Image.
 ---
 
 Diese Anleitung bringt eine **neue Instanz** auf einer eigenen (Sub-)Domain zum
-Laufen — mit [Portainer](https://www.portainer.io/), **direkt aus dem Git-Repo
-gebaut** (nicht aus GHCR). Du editierst dabei **keine** Datei: alles läuft über
-Portainers Eingabefelder.
+Laufen — mit [Portainer](https://www.portainer.io/). Es gibt zwei Wege; wähle
+einen:
 
-## Voraussetzungen
+- **[Variante A — aus Git bauen](#variante-a--aus-git-bauen-repository):** Portainer
+  baut das Image auf deinem Server. Nichts weiter einzurichten, immer der
+  aktuelle Stand.
+- **[Variante B — fertiges Image einfügen](#variante-b--fertiges-image-einfügen-web-editor):**
+  Du fügst eine fertige `compose`-Vorlage ein und passt ein paar Werte an. Kein
+  Server-Build, feste Versionen pinnbar — braucht aber einmalig ein öffentliches
+  GHCR-Image.
+
+## Voraussetzungen (beide Varianten)
 
 - Ein Server mit **Docker** und **Portainer**.
 - Eine **Domain/Subdomain**, deren DNS bereits auf diesen Server zeigt
   (z. B. `tour.example.org` → Server-IP).
-- Ein **Reverse-Proxy mit HTTPS** (z. B. Apache, nginx, Caddy, Traefik) — die
-  TLS-Terminierung macht nicht der Container. Siehe
+- Ein **Reverse-Proxy mit HTTPS** (Apache, nginx, Caddy, Traefik). Die
+  TLS-Terminierung macht nicht der Container — siehe
   [Reverse-Proxy & HTTPS](../reverse-proxy/). Für den ersten Test geht es auch
-  ohne (dann `TOURLOCATE_COOKIE_SECURE=false`, siehe unten).
+  ohne (dann `TOURLOCATE_COOKIE_SECURE=false`).
 
-## Schritt 1 — Stack aus Git anlegen
+---
 
-In Portainer: **Stacks → Add stack**, einen Namen vergeben (z. B. `tourlocate`),
-dann als Build-Methode **„Repository"** wählen und eintragen:
+## Variante A — aus Git bauen (Repository)
+
+In Portainer: **Stacks → Add stack**, Name z. B. `tourlocate`, als Build-Methode
+**„Repository"** wählen:
 
 | Feld | Wert |
 |---|---|
@@ -29,70 +38,115 @@ dann als Build-Methode **„Repository"** wählen und eintragen:
 | Repository reference | `refs/heads/main` |
 | Compose path | `docker-compose.yml` |
 
-Portainer **baut das Image dann auf deinem Server** aus dem Repo (beim ersten
-Mal ein paar Minuten).
+Darunter unter **„Environment variables" → „Add environment variable"** setzen
+(nur die, die du brauchst — alle anderen haben Standardwerte):
 
-:::note[Warum „Repository" und nicht „Web editor"?]
-Das verbreitete Muster „compose-Text in den **Web editor** einfügen" funktioniert
-nur, wenn ein **fertiges Image gezogen** wird (`image: …`). Zum **Bauen aus dem
-Quellcode** (`build: .`) braucht Docker die Repo-Dateien als Build-Kontext — die
-liefert nur die **Repository**-Methode (Portainer klont das Repo). Beides zusammen
-(YAML einfügen **und** bauen) geht nicht. Willst du lieber einfügen statt bauen,
-nimm den [GHCR-Weg](../deployment/#image-bauen-oder-ziehen) mit einem fertigen
-Image.
+| Name | Wert |
+|---|---|
+| `TOURLOCATE_BASE_URL` | `https://tour.example.org` (deine Domain) |
+| `TOURLOCATE_PORT` | `127.0.0.1:8082` (Port für den Reverse-Proxy; `127.0.0.1` = nur lokal) |
+| `TOURLOCATE_COOKIE_SECURE` | `true` (bei HTTPS davor; `false` nur für Test ohne TLS) |
+| `TOURLOCATE_PROXY_KEY` | ein eigener Wert, z. B. `meinschluessel_123` |
+
+Dann unten **„Deploy the stack"** — Portainer klont das Repo und **baut** das
+Image (beim ersten Mal ein paar Minuten).
+
+:::note[Warum hier „Repository" und nicht der Web-Editor?]
+Zum **Bauen aus dem Quellcode** (`build: .`) braucht Docker die Repo-Dateien als
+Build-Kontext — die liefert nur die Repository-Methode. Den Web-Editor (YAML
+einfügen) nutzt **Variante B** mit einem fertigen Image.
 :::
 
-## Schritt 2 — Environment variables setzen
+---
 
-Im selben Formular unter **„Environment variables" → „Add environment variable"**
-diese Werte anlegen (nur die, die du brauchst — alle anderen haben Standardwerte):
+## Variante B — fertiges Image einfügen (Web-Editor)
 
-| Name | Wert | wofür |
-|---|---|---|
-| `TOURLOCATE_BASE_URL` | `https://tour.example.org` | deine Domain (für Links in E-Mails) |
-| `TOURLOCATE_PORT` | `127.0.0.1:8082` | Port, auf den dein Reverse-Proxy zeigt; `127.0.0.1` = nur lokal erreichbar |
-| `TOURLOCATE_COOKIE_SECURE` | `true` | bei HTTPS davor. Nur für Test **ohne** HTTPS auf `false` |
-| `TOURLOCATE_PROXY_KEY` | ein eigener Wert, z. B. `meinschluessel_123` | nur `A–Z a–z 0–9 . _ -` |
+Hier wird ein von der CI **vorgebautes Image aus GHCR** gezogen, statt zu bauen.
+
+**Einmalig:** Das GHCR-Paket muss auf **public** stehen (GitHub → Repo →
+Packages → Package settings → Change visibility), damit Portainer es ohne
+Zugangsdaten ziehen kann.
+
+Dann in Portainer: **Stacks → Add stack**, Name z. B. `tourlocate`, Build-Methode
+**„Web editor"**, und die folgende Vorlage einfügen. Angepasst werden nur die mit
+`# ←` markierten Zeilen:
+
+```yaml
+services:
+  tourlocate:
+    image: ghcr.io/tourlocate/tourlocate:latest   # :latest = neuester Stand; alternativ :vX.Y.Z pinnen
+    restart: unless-stopped
+    ports:
+      - "127.0.0.1:8082:80"                        # ← Port, auf den dein Reverse-Proxy zeigt (127.0.0.1 = nur lokal)
+    environment:
+      TOURLOCATE_BASE_URL: "https://tour.example.org"   # ← DEINE Domain (für Links in E-Mails)
+      TOURLOCATE_COOKIE_SECURE: "true"                  # ← "false" nur für Test OHNE HTTPS davor
+      TOURLOCATE_PROXY_KEY: "meinschluessel_123"        # ← eigener Wert, nur A–Z a–z 0–9 . _ -
+      # Optional — E-Mail-Versand (sonst „Passwort vergessen" inaktiv). Geht auch
+      # bequemer später im Admin-Bereich; dort wird das Passwort verschlüsselt.
+      # TOURLOCATE_SMTP_HOST: "smtp.example.org"
+      # TOURLOCATE_SMTP_USER: "postbox@example.org"
+      # TOURLOCATE_SMTP_PASS: "GEHEIM"
+      # TOURLOCATE_SMTP_FROM: "noreply@example.org"
+      # Optional — täglicher Audit-Anker an eine Adresse außer Haus:
+      # TOURLOCATE_AUDIT_ANCHOR_EMAIL: "audit-archiv@anderer-anbieter.net"
+    volumes:
+      - tourlocate_data:/var/lib/tourlocate         # DB + Bilder + Schlüssel — NICHT löschen
+    # Host-Schutz, falls der Container unkontrolliert Ressourcen verbraucht:
+    mem_limit: "1g"
+    cpus: 2
+    pids_limit: 512
+    security_opt:
+      - no-new-privileges:true
+    logging:
+      driver: json-file
+      options:
+        max-size: "10m"
+        max-file: "3"
+    healthcheck:
+      test: ["CMD", "php", "-r", "exit(@file_get_contents('http://127.0.0.1/app/index.php')===false?1:0);"]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+      start_period: 20s
+
+volumes:
+  tourlocate_data:
+```
+
+Dann unten **„Deploy the stack"**.
 
 :::tip[Für einen schnellen Test ohne Reverse-Proxy]
-`TOURLOCATE_PORT` auf nur `8082` (ohne `127.0.0.1:`) setzen und
-`TOURLOCATE_COOKIE_SECURE=false` — dann ist die App direkt unter
+In der Vorlage `"127.0.0.1:8082:80"` → `"8082:80"` ändern und
+`TOURLOCATE_COOKIE_SECURE` auf `"false"` — dann ist die App direkt unter
 `http://SERVER-IP:8082/` erreichbar. **Nicht** für den Dauerbetrieb (kein HTTPS).
 :::
 
-## Schritt 3 — Deployen
+---
 
-Unten auf **„Deploy the stack"**. Portainer baut und startet den Container. Beim
-ersten Start legt er die Datenbank und den Verschlüsselungsschlüssel selbst an
-(im Volume `tourlocate_data`).
+## Danach (für beide Varianten)
 
-## Schritt 4 — Reverse-Proxy auf den Port zeigen lassen
+### Reverse-Proxy auf den Port zeigen lassen
 
-Den Reverse-Proxy so konfigurieren, dass deine Domain auf den in Schritt 2
-gewählten Port zeigt (hier `127.0.0.1:8082`). Die genauen Direktiven für Apache
-stehen unter [Reverse-Proxy & HTTPS](../reverse-proxy/).
+Den Reverse-Proxy so konfigurieren, dass deine Domain auf den gewählten Port
+zeigt (hier `127.0.0.1:8082`). Direktiven für Apache:
+[Reverse-Proxy & HTTPS](../reverse-proxy/).
 
-## Schritt 5 — Erstes Admin-Konto
+### Erstes Admin-Konto
 
 1. Deine Domain im Browser öffnen → `/app/` → **ein Konto registrieren**.
 2. Dieses Konto zum Admin machen, über die **Container-Konsole in Portainer**:
-   **Containers → `tourlocate…` → „Console" → „Connect"**, dann ausführen:
+   **Containers → `tourlocate…` → „Console" → „Connect"**, dann:
 
    ```bash
    php app/make-admin.php du@mail.de
    ```
 
-Fertig — nach dem Neuladen hast du den Admin-Bereich.
+Nach dem Neuladen hast du den Admin-Bereich.
 
-## Aktualisieren
+### Aktualisieren
 
-Bei einem neuen Stand: in Portainer den Stack öffnen → **„Pull and redeploy"**
-(bzw. „Update the stack" mit „Re-pull image and redeploy"). Das **Volume
-`tourlocate_data` bleibt erhalten** — Konten, Präsentationen und Schlüssel sind
-nach dem Update noch da.
-
-:::note[Build vs. fertiges Image]
-Diese Anleitung baut aus Git (`build: .`) — am einfachsten für den Einstieg.
-Willst du später feste Versionen pinnen/zurückrollen, siehe den GHCR-Weg unter
-[Deployment (Docker)](../deployment/).
-:::
+In Portainer den Stack öffnen → **„Pull and redeploy"** (Variante B: zieht das
+neue Image; Variante A: baut neu aus Git). Das **Volume `tourlocate_data`
+bleibt erhalten** — Konten, Präsentationen und Schlüssel sind nach dem Update
+noch da.
