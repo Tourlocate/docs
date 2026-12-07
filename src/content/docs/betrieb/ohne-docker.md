@@ -33,7 +33,11 @@ php -r "echo bin2hex(random_bytes(32));"
 
 ## Erster Admin
 
-Nach dem ersten Registrieren auf dem Server:
+Am einfachsten über die **GUI-Einrichtung**: beim allerersten Aufruf von `/app/`
+erscheint eine Maske, in der du Benutzername, E-Mail und Passwort des ersten
+Admins festlegst (sofort Administrator, danach verschwindet die Maske).
+
+Klassisch per CLI geht es ebenfalls — nach dem Registrieren:
 
 ```bash
 php app/make-admin.php deine@mail.de

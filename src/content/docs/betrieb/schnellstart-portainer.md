@@ -94,6 +94,11 @@ services:
       # TOURLOCATE_SMTP_FROM: "noreply@example.org"
       # Optional — täglicher Audit-Anker an eine Adresse außer Haus:
       # TOURLOCATE_AUDIT_ANCHOR_EMAIL: "audit-archiv@anderer-anbieter.net"
+      # Optional — ersten Admin automatisch anlegen (sonst GUI-Einrichtung beim
+      # ersten Aufruf). Passwort danach am besten entfernen/ändern:
+      # TOURLOCATE_ADMIN_USERNAME: "chef"
+      # TOURLOCATE_ADMIN_EMAIL: "chef@example.org"
+      # TOURLOCATE_ADMIN_PASSWORD: "einSicheresPasswort123"
     volumes:
       - tourlocate_data:/var/lib/tourlocate         # DB + Bilder + Schlüssel — NICHT löschen
     # Host-Schutz, falls der Container unkontrolliert Ressourcen verbraucht:
@@ -138,15 +143,22 @@ zeigt (hier `127.0.0.1:8082`). Direktiven für Apache:
 
 ### Erstes Admin-Konto
 
-1. Deine Domain im Browser öffnen → `/app/` → **ein Konto registrieren**.
-2. Dieses Konto zum Admin machen, über die **Container-Konsole in Portainer**:
-   **Containers → `tourlocate…` → „Console" → „Connect"**, dann:
+Beim **allerersten Aufruf** deiner Domain (`/app/`) erscheint automatisch eine
+**Einrichtungsmaske**: Benutzername, E-Mail und Passwort eingeben — dieses Konto
+ist sofort Administrator. Danach verschwindet die Maske dauerhaft.
 
-   ```bash
-   php app/make-admin.php du@mail.de
-   ```
+**Alternativ (automatisiert):** den Admin schon beim Containerstart anlegen —
+dazu die Environment-Variablen `TOURLOCATE_ADMIN_USERNAME`,
+`TOURLOCATE_ADMIN_EMAIL` und `TOURLOCATE_ADMIN_PASSWORD` setzen. Greift nur beim
+ersten Start (solange noch kein Admin existiert). Das Passwort steht dann
+sichtbar in der Stack-Konfiguration — danach am besten entfernen bzw. im Konto
+ändern.
 
-Nach dem Neuladen hast du den Admin-Bereich.
+:::note[Oder klassisch per CLI]
+Geht weiterhin auch: registrieren, dann in der Container-Konsole
+(**Containers → `tourlocate…` → „Console" → „Connect"**)
+`php app/make-admin.php du@mail.de`.
+:::
 
 ### Aktualisieren
 

@@ -63,6 +63,7 @@ Alle `TOURLOCATE_*`-Variablen haben Defaults — du setzt nur, was du brauchst
 | `TOURLOCATE_PROXY_KEY` | Eigener Schlüssel für den WebDAV-Proxy der statischen App (nur `[A-Za-z0-9._-]`). |
 | `TOURLOCATE_SMTP_*` | E-Mail-Versand — siehe [SMTP](../../administration/smtp/). Optional. |
 | `TOURLOCATE_AUDIT_ANCHOR_EMAIL` | Zieladresse für den täglichen Audit-Anker — siehe [Audit-Log](../../administration/audit-anker/). Optional. |
+| `TOURLOCATE_ADMIN_USERNAME`/`_EMAIL`/`_PASSWORD` | Ersten Admin beim Start anlegen (sonst GUI-Einrichtung beim ersten Aufruf). Optional. |
 
 ## Volume
 
