@@ -77,7 +77,11 @@ services:
     image: ghcr.io/tourlocate/tourlocate:latest   # :latest = neuester Stand; alternativ :vX.Y.Z pinnen
     restart: unless-stopped
     ports:
-      - "127.0.0.1:8082:80"                        # ← Port, auf den dein Reverse-Proxy zeigt (127.0.0.1 = nur lokal)
+      # ← Port, auf den dein Reverse-Proxy zeigt. Das "127.0.0.1:" bindet nur
+      #    lokal (empfohlen, wenn der Proxy auf DEMSELBEN Host läuft). Läuft der
+      #    Proxy auf einem ANDEREN Host oder willst du ohne Proxy direkt
+      #    zugreifen, das "127.0.0.1:" entfernen → nur "8082:80".
+      - "127.0.0.1:8082:80"
     environment:
       TOURLOCATE_BASE_URL: "https://tour.example.org"   # ← DEINE Domain (für Links in E-Mails)
       TOURLOCATE_COOKIE_SECURE: "true"                  # ← "false" nur für Test OHNE HTTPS davor
