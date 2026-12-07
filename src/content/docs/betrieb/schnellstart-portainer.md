@@ -32,6 +32,16 @@ dann als Build-Methode **„Repository"** wählen und eintragen:
 Portainer **baut das Image dann auf deinem Server** aus dem Repo (beim ersten
 Mal ein paar Minuten).
 
+:::note[Warum „Repository" und nicht „Web editor"?]
+Das verbreitete Muster „compose-Text in den **Web editor** einfügen" funktioniert
+nur, wenn ein **fertiges Image gezogen** wird (`image: …`). Zum **Bauen aus dem
+Quellcode** (`build: .`) braucht Docker die Repo-Dateien als Build-Kontext — die
+liefert nur die **Repository**-Methode (Portainer klont das Repo). Beides zusammen
+(YAML einfügen **und** bauen) geht nicht. Willst du lieber einfügen statt bauen,
+nimm den [GHCR-Weg](../deployment/#image-bauen-oder-ziehen) mit einem fertigen
+Image.
+:::
+
 ## Schritt 2 — Environment variables setzen
 
 Im selben Formular unter **„Environment variables" → „Add environment variable"**
