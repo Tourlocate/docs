@@ -57,6 +57,7 @@ Alle `TOURLOCATE_*`-Variablen haben Defaults — du setzt nur, was du brauchst
 
 | Variable | Zweck |
 |---|---|
+| `TOURLOCATE_PORT` | Veröffentlichter Host-Port (Default `8080`). Auch als `127.0.0.1:8082` (nur lokal, hinter Proxy). |
 | `TOURLOCATE_COOKIE_SECURE` | `true`, wenn HTTPS davor liegt (Default). Nur für Tests ohne TLS auf `false`. |
 | `TOURLOCATE_BASE_URL` | Öffentliche URL, z. B. `https://tour.example.org` — für Links in E-Mails. |
 | `TOURLOCATE_PROXY_KEY` | Eigener Schlüssel für den WebDAV-Proxy der statischen App (nur `[A-Za-z0-9._-]`). |

@@ -10,20 +10,20 @@ Der Container liefert nur HTTP auf Port 80 (im Container). TLS und die
 
 Den **Host-Port** auf den Wert legen, zu dem dein Apache proxyt, und auf
 `127.0.0.1` binden, damit der Container von außen nur über den Proxy erreichbar
-ist (nicht direkt):
+ist (nicht direkt). Das geht über die Environment-Variable **`TOURLOCATE_PORT`**
+— kein Editieren der Compose-Datei nötig:
 
-```yaml
-    ports:
-      - "127.0.0.1:8082:80"
-    environment:
-      TOURLOCATE_COOKIE_SECURE: "true"
-      TOURLOCATE_BASE_URL: "https://deine-url.example.org"
-      TOURLOCATE_PROXY_KEY: "ein-eigener-wert_123"
+```
+TOURLOCATE_PORT          = 127.0.0.1:8082
+TOURLOCATE_COOKIE_SECURE = true
+TOURLOCATE_BASE_URL      = https://deine-url.example.org
+TOURLOCATE_PROXY_KEY     = ein-eigener-wert_123
 ```
 
-`BASE_URL` ist das Einzige, das für korrekte Links in E-Mails wirklich nötig
-ist (siehe [SMTP](../../administration/smtp/)); `COOKIE_SECURE: "true"` ist
-bereits der Default.
+`TOURLOCATE_PORT` akzeptiert nur den Port (`8082`, auf allen Interfaces) oder
+`127.0.0.1:8082` (nur lokal — hinter dem Proxy empfohlen). `BASE_URL` ist das
+Einzige, das für korrekte Links in E-Mails wirklich nötig ist (siehe
+[SMTP](../../administration/smtp/)); `COOKIE_SECURE` ist bereits per Default `true`.
 
 ## Apache-vHost
 
