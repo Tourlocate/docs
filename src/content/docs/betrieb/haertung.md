@@ -9,7 +9,7 @@ mit mehreren hundert Nutzern reicht der kleinste übliche VPS.
 
 ## Schon umgesetzt (in `docker-compose.yml` / Image)
 
-- **Ressourcengrenzen** schützen den Host, falls der Container „explodiert":
+- **Ressourcengrenzen** schützen den Host, falls der Container unkontrolliert Ressourcen verbraucht:
   `mem_limit` (Default 1 GB), `cpus` (2), `pids_limit` (512),
   `security_opt: no-new-privileges`. Per ENV überschreibbar.
 - **Container-Logs** begrenzt (`json-file`, 10 MB × 3).
