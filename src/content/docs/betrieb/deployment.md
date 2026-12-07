@@ -4,7 +4,25 @@ description: Eine Tourlocate-Instanz mit Docker Compose aufsetzen.
 ---
 
 Die `docker-compose.yml` im Repo ist das komplette Deployment — auch direkt in
-Portainer als Stack einfügbar (Stacks → Add stack → Web editor).
+Portainer als Stack einfügbar (Stacks → Add stack → Web editor). Das Image
+(Basis `php:8.3-apache`) bringt `php-sqlite3`, `php-gd`, `php-exif` und `sodium`
+bereits mit; die statische App läuft im selben Container automatisch mit.
+
+## Systemvoraussetzungen
+
+Tourlocate ist bewusst genügsam — für den Privat-/Vereinsbetrieb mit einer
+Handvoll Nutzern reicht der kleinste übliche VPS.
+
+| | Minimum | Empfohlen |
+|---|---|---|
+| CPU | 1 vCPU (x86_64 oder arm64) | 2 vCPU |
+| RAM | 512 MB | 1–2 GB (kurze Spitzen bei der GD-Bildverkleinerung) |
+| Speicher | ~200 MB für Image/Code | plus Fotobestand (~200 KB/Bild → ≈ 5000 Bilder/GB) |
+| Software | Docker Engine + Compose v2 — oder PHP ≥ 8.1 mit den [Bare-Metal-Erweiterungen](../ohne-docker/) | aktuelles Debian/Ubuntu LTS + HTTPS-Reverse-Proxy |
+
+Browser: aktuelle Firefox, Chrome/Chromium, Safari (macOS/iOS), DuckDuckGo
+(Android). Die Ortungsfunktionen (eigener Standort, Live-Teilen, Foto vom
+Standort) setzen HTTPS voraus.
 
 ## Image: bauen oder ziehen
 
@@ -15,9 +33,22 @@ Es gibt zwei übliche Wege:
   gebaut (~1–2 Min). Für ein schlankes, selbstgehostetes Projekt der Normalfall.
 - **Fertiges Image aus GHCR ziehen:** In der `docker-compose.yml` `build: .`
   auskommentieren und die `image:`-Zeile aktivieren. Lohnt, wenn du feste
-  Versionen pinnen und zurückrollen willst (`:v1.2.0` statt `:latest`). Das
-  GHCR-Paket muss einmalig auf „public" stehen (siehe
-  `.github/workflows/docker-image.yml`).
+  Versionen pinnen und zurückrollen willst (`:v1.2.0` statt `:latest`).
+
+Der Workflow `.github/workflows/docker-image.yml` baut und pusht bei jedem Push
+auf `main` die Tags `:latest` und `:main-<sha>`, bei einem Git-Tag `vX.Y.Z`
+zusätzlich das unveränderliche `:vX.Y.Z`. **Nicht jeder Merge ist eine Version:**
+`:latest` ist der laufende `main`-Stand; eine „Version" ist bewusst ein Git-Tag.
+Produktiv entweder `:latest` (immer neuester `main`) **oder** ein festes
+`:vX.Y.Z` pinnen (du bestimmst, wann umgestellt wird, und kannst zurückrollen).
+
+:::note[Einmalig]
+Nach dem ersten CI-Lauf das GHCR-Paket auf **public** stellen (GitHub → Repo →
+Packages → Package settings → Change visibility), damit Portainer es ohne
+Zugangsdaten ziehen kann. In Portainer den Stack über „Repository" (direkt aus
+Git) oder den Web-Editor fahren; „Image neu ziehen & neu deployen" holt den
+gewünschten Stand. Das Daten-Volume bleibt dabei erhalten.
+:::
 
 ## Umgebungsvariablen
 

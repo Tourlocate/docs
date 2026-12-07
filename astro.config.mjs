@@ -34,7 +34,9 @@ export default defineConfig({
 					label: 'Betrieb',
 					items: [
 						{ label: 'Deployment (Docker)', slug: 'betrieb/deployment' },
+						{ label: 'Ohne Docker (Bare-Metal)', slug: 'betrieb/ohne-docker' },
 						{ label: 'Reverse-Proxy & HTTPS', slug: 'betrieb/reverse-proxy' },
+						{ label: 'WebDAV-/Cloud-Import', slug: 'betrieb/webdav-import' },
 						{ label: 'Härtung & Grenzen', slug: 'betrieb/haertung' },
 						{ label: 'Backups', slug: 'betrieb/backups' },
 					],
