@@ -40,6 +40,7 @@ export default defineConfig({
 						{ label: 'WebDAV-/Cloud-Import', slug: 'betrieb/webdav-import' },
 						{ label: 'Härtung & Grenzen', slug: 'betrieb/haertung' },
 						{ label: 'Backups', slug: 'betrieb/backups' },
+						{ label: 'Deinstallieren', slug: 'betrieb/deinstallieren' },
 					],
 				},
 				{
