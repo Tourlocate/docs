@@ -12,6 +12,10 @@ export default defineConfig({
 	integrations: [
 		starlight({
 			title: 'Tourlocate',
+			// Tourlocate-Look: rundes App-Icon als Logo + Favicon, Blau als Akzent.
+			logo: { src: './src/assets/logo.png', alt: 'Tourlocate' },
+			favicon: '/favicon.png',
+			customCss: ['./src/styles/custom.css'],
 			// Deutsch ist die Quellsprache (Root ohne Pfad-Präfix). Für en/fr/es
 			// ohne eigene Übersetzung zeigt Starlight automatisch den deutschen
 			// Inhalt mit Hinweis („fallback content") — so wie im App-Wörterbuch.

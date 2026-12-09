@@ -1,0 +1,23 @@
+/* Tourlocate-Look für die Starlight-Doku.
+   Akzentfarbe = das Tourlocate-Blau (#2b6cb0) aus der App. Starlight leitet
+   Links, aktive Navigation, Fokusringe usw. aus den --sl-color-accent-*
+   Variablen ab; hier je ein Satz fürs dunkle (Standard) und helle Theme. */
+
+:root {
+  /* Dunkles Theme: Akzent etwas heller, damit er auf dunklem Grund trägt. */
+  --sl-color-accent-low: #15293f;
+  --sl-color-accent: #3b82c4;
+  --sl-color-accent-high: #bcd6f0;
+}
+
+:root[data-theme='light'] {
+  /* Helles Theme: das kräftige App-Blau. */
+  --sl-color-accent-low: #d6e4f5;
+  --sl-color-accent: #2b6cb0;
+  --sl-color-accent-high: #16365c;
+}
+
+/* Logo links neben dem Titel etwas abrunden/größer, passend zum runden Icon. */
+.site-title img {
+  border-radius: 50%;
+}
