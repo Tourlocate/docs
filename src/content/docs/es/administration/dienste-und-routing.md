@@ -1,0 +1,95 @@
+---
+title: Servicios y rutas
+description: Activar y configurar los servicios opcionales (motores de rutas, Overpass, fotos de calle) en el área de administración.
+---
+
+La versión de usuario incluye varios **servicios opcionales** que activas de
+forma individual en el área de administración, en **«Servicios/Integraciones»**.
+Están desactivados por defecto; solo aparece en el editor lo que actives. Todos
+se basan en fuentes libres (OpenStreetMap, Wikipedia, etc.).
+
+## Rutas (ruta por carretera)
+
+El tipo de conexión **«Ruta»** calcula un trazado real mediante un motor de
+rutas. El predeterminado es la **demo FOSSGIS OSRM** (sin clave) — el cálculo
+funciona de inmediato, sin configuración.
+
+En **«Rutas (ruta por carretera)»** puedes cambiar de motor:
+
+- **Servidor OSRM propio** — URL base, p. ej.
+  `https://host/routed-{profile}/route/v1` (`{profile}` se sustituye por
+  `car`/`bike`/`foot`).
+- **GraphHopper** — URL base antes de `/route` (p. ej.
+  `https://graphhopper.com/api/1`) + clave API.
+- **Valhalla** — URL base antes de `/route`.
+- **Sin rutas** — oculta la opción «Ruta».
+
+:::tip[Proteger la clave de GraphHopper]
+Activa **«Usar el proxy del servidor para la clave»**. GraphHopper pasa entonces
+por `app/api/route.php` y la clave permanece **en el servidor** — no está en el
+código del editor. Sin el proxy, una clave introducida aquí sería visible en el
+navegador.
+:::
+
+Comprueba tú mismo la **licencia / uso razonable** de cada motor. La demo FOSSGIS
+y el plan gratuito de GraphHopper tienen límite de peticiones.
+
+## Rutas por tramos (automático)
+
+Aquí no hay nada que configurar — funciona en segundo plano: el trazado se
+calcula **por tramos** (de punto a punto) y se almacena en caché. Ventajas:
+
+- Al mover o añadir un punto, solo se recalculan los **tramos adyacentes** — no
+  toda la ruta.
+- El **límite de 5 puntos** del plan gratuito de GraphHopper ya no importa (cada
+  petición tiene solo dos puntos).
+- En modo proxy, el servidor almacena en caché las respuestas correctas
+  (`route_cache`, 30 días) **entre usuarios** → menos llamadas a la API.
+- El editor guarda la geometría de la ruta con la presentación: al volver a
+  abrirla no se recalcula nada (mientras motor/perfil sigan iguales).
+
+## Rutas híbridas (región + alternativa)
+
+Si tienes **tu propio servidor de rutas solo para una región** (p. ej. una
+provincia), puedes combinarlo con un **motor alternativo global**. En **«Rutas
+híbridas (región + alternativa)»**:
+
+1. Introduce el **área de cobertura** como cuadro delimitador (norte/sur/este/
+   oeste). Un tramo usa el motor principal (elegido arriba) solo si **ambos
+   extremos están dentro**; los demás tramos van al motor alternativo. Los cuatro
+   campos vacíos = **sin** híbrido.
+2. Elige el **motor alternativo** (predeterminado FOSSGIS OSRM, OSRM propio,
+   GraphHopper o Valhalla) + URL/clave si procede.
+
+:::note
+La alternativa funciona **sin** el proxy del servidor — una clave de GraphHopper
+alternativa sería visible en el código del editor. La alternativa habitual (y
+recomendada) es el **motor FOSSGIS OSRM predeterminado** (sin clave, mundial).
+:::
+
+## Lugares cercanos (Overpass)
+
+Overpass consulta la **base de datos de OpenStreetMap** y encuentra
+lugares/objetos por categoría o etiqueta (museos, miradores, desfibriladores …)
+que se pueden añadir como puntos. Actívalo en **«Lugares cercanos (OSM)»** e
+introduce opcionalmente un **endpoint**.
+
+:::caution[Se recomienda un endpoint propio]
+La instancia pública `overpass-api.de` suele estar saturada (error «no
+disponible»/502). Para un funcionamiento fiable, monta tu propio servidor
+Overpass (p. ej. la imagen Docker `wiktorn/overpass-api` con un extracto regional
+de OSM) e introduce su URL aquí. El endpoint debe permitir **CORS** (la consulta
+sale directamente del navegador).
+:::
+
+## Fotos de calle y Wikipedia
+
+- **Panoramax** (sin clave, CC-BY-SA) y, opcionalmente, **Mapillary** (requiere
+  token, solo visualización en vivo) ofrecen capas de mapa activables con
+  marcadores de cámara. Actívalas en «Fotos de calle».
+- **Wikipedia/Commons cercanos** es sin clave y siempre está disponible —
+  encuentra artículos/fotos en el diálogo del punto y añádelos como enlace o
+  imagen (con mención de fuente/licencia).
+
+Qué **mapas base** opcionales (topo, satélite) ofrece el editor también se
+configura en la sección «Servicios/Integraciones».

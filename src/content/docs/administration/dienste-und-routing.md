@@ -1,0 +1,94 @@
+---
+title: Dienste & Routing
+description: Optionale Dienste (Routing-Engines, Overpass, Straßenfotos) im Admin-Bereich freischalten und konfigurieren.
+---
+
+Die User-Version bringt mehrere **optionale Dienste** mit, die du im Admin-Bereich
+unter **„Dienste/Integrationen"** einzeln freischaltest. Sie sind standardmäßig
+aus; nur was du aktivierst, erscheint im Editor. Alle beziehen ihre Daten aus
+freien Quellen (OpenStreetMap, Wikipedia u. a.).
+
+## Routing (Straßenroute)
+
+Die Verbindungsart **„Route"** berechnet eine echte Strecke über eine
+Routing-Engine. Standard ist die **FOSSGIS-OSRM-Demo** (key-los) — ohne
+Konfiguration funktioniert das Routing sofort.
+
+Unter **„Routing (Straßenroute)"** kannst du die Engine wechseln:
+
+- **Eigener OSRM-Server** — Basis-URL z. B. `https://host/routed-{profile}/route/v1`
+  (`{profile}` wird durch `car`/`bike`/`foot` ersetzt).
+- **GraphHopper** — Basis-URL vor `/route` (z. B. `https://graphhopper.com/api/1`)
+  + API-Key.
+- **Valhalla** — Basis-URL vor `/route`.
+- **Kein Routing** — blendet die Option „Route" aus.
+
+:::tip[GraphHopper-Key schützen]
+Aktiviere **„Server-Proxy für den Key verwenden"**. Dann läuft GraphHopper über
+`app/api/route.php`, und der Key bleibt **serverseitig** — er steht nicht im
+Editor-Quelltext. Ohne Proxy wäre ein hier eingetragener Key im Browser sichtbar.
+:::
+
+**Lizenz/Fair-Use** jeder Engine selbst prüfen. Die FOSSGIS-Demo und
+GraphHoppers Free-Tarif sind ratenbegrenzt.
+
+## Abschnittsweises Routing (automatisch)
+
+Du musst dafür nichts einstellen — es läuft im Hintergrund: Die Route wird
+**pro Abschnitt** (von Station zu Station) berechnet und zwischengespeichert.
+Vorteile:
+
+- Verschiebst oder ergänzt du eine Station, werden **nur die angrenzenden
+  Abschnitte** neu berechnet — nicht die ganze Tour.
+- Das **5-Wegpunkte-Limit** des GraphHopper-Free-Tarifs spielt keine Rolle mehr
+  (jede Anfrage hat nur zwei Wegpunkte).
+- Beim Proxy-Betrieb cacht der Server erfolgreiche Antworten
+  (`route_cache`, 30 Tage) **über Nutzer hinweg** → weniger API-Aufrufe.
+- Der Editor speichert die Routen-Geometrie mit der Präsentation: Öffnet man sie
+  erneut, wird nichts neu geroutet (solange Engine/Profil gleich bleiben).
+
+## Hybrid-Routing (Region + Fallback)
+
+Betreibst du einen **eigenen Routing-Server nur für eine Region** (z. B. ein
+Bundesland), kannst du ihn mit einer **globalen Fallback-Engine** kombinieren.
+Unter **„Hybrid-Routing (Region + Fallback)"**:
+
+1. **Abdeckungsbereich** als Bounding-Box (Nord/Süd/Ost/West) eintragen. Ein
+   Routen-Abschnitt nutzt die oben gewählte (Primär-)Engine nur, wenn **beide
+   Enden darin liegen**; alle anderen Abschnitte gehen an die Fallback-Engine.
+   Alle vier Felder leer = **kein** Hybrid.
+2. **Fallback-Engine** wählen (Standard FOSSGIS-OSRM, eigener OSRM, GraphHopper
+   oder Valhalla) + ggf. URL/Key.
+
+:::note
+Der Fallback läuft **ohne** den Server-Proxy — ein GraphHopper-Fallback-Key
+wäre im Editor-Quelltext sichtbar. Üblicher (und empfohlener) Fallback ist der
+**FOSSGIS-OSRM-Standard** (key-los, weltweit).
+:::
+
+## Orte in der Nähe (Overpass)
+
+Overpass fragt die **OpenStreetMap-Datenbank** ab und findet Orte/Objekte nach
+Kategorie oder Tag (Museen, Aussichtspunkte, Defibrillatoren …), die man als
+Stationen übernehmen kann. Unter **„Orte in der Nähe (OSM)"** freischalten und
+optional einen **Endpunkt** eintragen.
+
+:::caution[Eigenen Endpunkt empfohlen]
+Die öffentliche Instanz `overpass-api.de` ist häufig überlastet (Fehler
+„nicht erreichbar"/502). Für zuverlässigen Betrieb einen eigenen Overpass-Server
+aufsetzen (z. B. Docker-Image `wiktorn/overpass-api` mit einem regionalen
+OSM-Auszug) und dessen URL hier eintragen. Der Endpunkt muss **CORS** erlauben
+(die Abfrage läuft direkt aus dem Browser).
+:::
+
+## Straßenfotos & Wikipedia
+
+- **Panoramax** (key-los, CC-BY-SA) und optional **Mapillary** (Token
+  erforderlich, nur Live-Anzeige) bieten einschaltbare Kartenebenen mit
+  Kamera-Markern. Unter „Straßenfotos" freischalten.
+- **Wikipedia/Commons in der Nähe** ist key-los und immer verfügbar — im
+  POI-Dialog Artikel/Fotos finden und als Link bzw. Bild übernehmen (mit
+  Quellen-/Lizenzangabe).
+
+Welche optionalen **Basiskarten** (Topo, Satellit) der Editor anbietet, legst du
+ebenfalls im Abschnitt „Dienste/Integrationen" fest.

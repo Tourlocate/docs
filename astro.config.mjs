@@ -67,6 +67,8 @@ export default defineConfig({
 						  translations: { en: 'Roles & data protection officer', fr: 'Rôles et délégué à la protection des données', es: 'Roles y delegado de protección de datos' } },
 						{ label: 'Audit-Log & externer Anker', slug: 'administration/audit-anker',
 						  translations: { en: 'Audit log & external anchor', fr: 'Journal d’audit et ancre externe', es: 'Registro de auditoría y ancla externa' } },
+						{ label: 'Dienste & Routing', slug: 'administration/dienste-und-routing',
+						  translations: { en: 'Services & routing', fr: 'Services et itinéraires', es: 'Servicios y rutas' } },
 					],
 				},
 				{
