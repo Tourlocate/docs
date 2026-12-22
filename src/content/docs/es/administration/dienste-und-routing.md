@@ -6,7 +6,23 @@ description: Activar y configurar los servicios opcionales (motores de rutas, Ov
 La versión de usuario incluye varios **servicios opcionales** que activas de
 forma individual en el área de administración, en **«Servicios/Integraciones»**.
 Están desactivados por defecto; solo aparece en el editor lo que actives. Todos
-se basan en fuentes libres (OpenStreetMap, Wikipedia, etc.).
+se basan en fuentes libres del **ecosistema OpenStreetMap** (OpenStreetMap,
+Wikipedia, Panoramax, etc.) — un recurso estupendo, mantenido por la comunidad,
+que vive de la participación y del autoalojamiento. Alojar tu **propia instancia**
+(OSRM, Overpass, teselas vectoriales …) suele ser la opción más fiable y justa, y
+descarga los servidores de demostración públicos.
+
+:::danger[Licencias y uso razonable — sin garantía]
+Toda la información sobre licencias, atribución y uso razonable de esta
+documentación **y** del área de administración es solo una **orientación
+orientativa, sin garantía alguna**. Puede estar incompleta o desactualizada, y las
+condiciones de los proveedores pueden cambiar en cualquier momento. **Como
+operador, eres el único responsable** de comprobar **tú mismo** las condiciones de
+uso, licencias y límites de uso razonable/peticiones de cada fuente antes de
+usarla — incluido si está permitido integrarla en archivos exportados
+(GeoJSON/GPX/HTML/ZIP) para tu caso. Tourlocate no asume **ninguna
+responsabilidad** al respecto.
+:::
 
 ## Rutas (ruta por carretera)
 

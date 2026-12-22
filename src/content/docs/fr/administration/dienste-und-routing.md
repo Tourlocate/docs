@@ -6,7 +6,24 @@ description: Activer et configurer les services optionnels (moteurs d’itinéra
 La version utilisateur propose plusieurs **services optionnels** que vous activez
 individuellement dans l’espace d’administration, sous **« Services/Intégrations »**.
 Ils sont désactivés par défaut ; seul ce que vous activez apparaît dans l’éditeur.
-Tous puisent dans des sources libres (OpenStreetMap, Wikipédia, etc.).
+Tous puisent dans des sources libres de l’**écosystème OpenStreetMap**
+(OpenStreetMap, Wikipédia, Panoramax, etc.) — une ressource formidable, maintenue
+par la communauté, qui vit de la participation et de l’auto-hébergement. Héberger
+votre **propre instance** (OSRM, Overpass, tuiles vectorielles …) est généralement
+la solution la plus fiable et la plus équitable, et soulage les serveurs de
+démonstration publics.
+
+:::danger[Licences & usage équitable — sans garantie]
+Toutes les informations de licence, d’attribution et d’usage équitable de cette
+documentation **et** de l’espace d’administration ne sont qu’une **orientation
+indicative, sans aucune garantie**. Elles peuvent être incomplètes ou obsolètes,
+et les conditions des fournisseurs peuvent changer à tout moment. **En tant
+qu’exploitant, vous êtes seul responsable** de vérifier **vous-même** les
+conditions d’utilisation, licences et limites d’usage équitable/débit de chaque
+source avant de l’utiliser — y compris si l’intégration dans des fichiers exportés
+(GeoJSON/GPX/HTML/ZIP) est autorisée pour votre cas. Tourlocate n’assume **aucune
+responsabilité** à cet égard.
+:::
 
 ## Itinéraire (route)
 

@@ -5,8 +5,21 @@ description: Enable and configure optional services (routing engines, Overpass, 
 
 The user edition ships several **optional services** that you enable individually
 in the admin area under **“Services/Integrations”**. They are off by default;
-only what you enable shows up in the editor. They all draw on free sources
-(OpenStreetMap, Wikipedia, etc.).
+only what you enable shows up in the editor. They all draw on free sources of the
+**OpenStreetMap ecosystem** (OpenStreetMap, Wikipedia, Panoramax, etc.) — a great,
+community-maintained resource that thrives on participation and self-hosting.
+Running your **own instance** (OSRM, Overpass, vector tiles …) is usually the most
+reliable and fairest option and takes load off the public demo servers.
+
+:::danger[Licenses & fair use — no warranty]
+All license, attribution and fair-use information in this documentation **and** in
+the admin area is only **non-binding guidance without any warranty**. It may be
+incomplete or outdated, and providers’ terms can change at any time. **As the
+operator you are solely responsible** for checking the current terms of use,
+licenses and fair-use/rate limits of each source **yourself** before using it —
+including whether embedding into exported files (GeoJSON/GPX/HTML/ZIP) is permitted
+for your scenario. Tourlocate accepts **no liability** for this.
+:::
 
 ## Routing (road route)
 

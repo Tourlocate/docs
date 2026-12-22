@@ -6,7 +6,22 @@ description: Optionale Dienste (Routing-Engines, Overpass, Straßenfotos) im Adm
 Die User-Version bringt mehrere **optionale Dienste** mit, die du im Admin-Bereich
 unter **„Dienste/Integrationen"** einzeln freischaltest. Sie sind standardmäßig
 aus; nur was du aktivierst, erscheint im Editor. Alle beziehen ihre Daten aus
-freien Quellen (OpenStreetMap, Wikipedia u. a.).
+freien Quellen des **OpenStreetMap-Ökosystems** (OpenStreetMap, Wikipedia,
+Panoramax u. a.) — ein großartiges, gemeinschaftlich gepflegtes Angebot, das vom
+Mitmachen und Selbstbetreiben lebt. Eine **eigene Instanz** (OSRM, Overpass,
+Vektorkacheln …) ist meist die zuverlässigste und fairste Lösung und entlastet
+die öffentlichen Demo-Server.
+
+:::danger[Lizenzen & Fair-Use — ohne Gewähr]
+Alle Lizenz-, Quellen- und Fair-Use-Angaben in dieser Dokumentation **und** im
+Admin-Bereich sind nur eine **unverbindliche Orientierung ohne jede Gewähr**. Sie
+können unvollständig oder veraltet sein, und die Bedingungen der Anbieter können
+sich jederzeit ändern. **Du als Betreiber bist allein dafür verantwortlich**, vor
+der Nutzung die aktuellen Nutzungsbedingungen, Lizenzen und Fair-Use-/Rate-Limits
+jeder Quelle **selbst zu prüfen** — auch, ob das Einbetten in exportierte Dateien
+(GeoJSON/GPX/HTML/ZIP) für deinen Einsatz erlaubt ist. Tourlocate übernimmt dafür
+**keine Haftung**.
+:::
 
 ## Routing (Straßenroute)
 
