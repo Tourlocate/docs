@@ -32,6 +32,34 @@ Editor-Quelltext. Ohne Proxy wäre ein hier eingetragener Key im Browser sichtba
 **Lizenz/Fair-Use** jeder Engine selbst prüfen. Die FOSSGIS-Demo und
 GraphHoppers Free-Tarif sind ratenbegrenzt.
 
+### GraphHopper einrichten (Schritt für Schritt)
+
+Nach dem Anlegen eines [GraphHopper-Accounts](https://www.graphhopper.com/)
+findest du den API-Key im GraphHopper-Dashboard. Im Tourlocate-Admin-Bereich
+unter **„Dienste/Integrationen" → „Routing (Straßenroute)"**:
+
+1. **Engine** von „Standard (FOSSGIS-OSRM-Demo)" auf **„GraphHopper"** umstellen.
+2. **Basis-URL** eintragen: `https://graphhopper.com/api/1`
+   (die Basis **vor** `/route`, ohne `/route` am Ende).
+3. **API-Key** aus deinem GraphHopper-Dashboard einfügen.
+4. **„Server-Proxy für den Key verwenden"** anhaken (empfohlen — s. u.).
+5. **Speichern**. Im Editor eine Tour mit der Verbindungsart **„Route"** bauen;
+   nach dem Speichern den Browser **hart neu laden** (Strg/Cmd + Umschalt + R),
+   damit die neue Konfiguration geladen wird.
+
+![Admin-Bereich: Routing auf GraphHopper gestellt — Engine „GraphHopper", Basis-URL https://graphhopper.com/api/1, API-Key und aktivierter Server-Proxy.](../../../assets/graphhopper-admin.png)
+
+:::danger[Häufiger Fehler: Engine bleibt auf „Standard"]
+Es reicht **nicht**, nur URL und Key einzutragen. Solange die **Engine** auf
+„Standard (FOSSGIS-OSRM-Demo)" steht, routet die App weiter über **OSRM** und
+ignoriert deine GraphHopper-Angaben — im GraphHopper-Dashboard erscheinen dann
+**0 Vorgänge/Credits**. Stell zuerst die **Engine** auf „GraphHopper".
+:::
+
+Ob es greift, siehst du im GraphHopper-Dashboard unter **Analytics/Usage**:
+Nach ein paar Routenberechnungen steigt dort die Zahl der Anfragen. (Beim
+abschnittsweisen Routing zählt **jeder** Streckenabschnitt als eine Anfrage.)
+
 ## Abschnittsweises Routing (automatisch)
 
 Du musst dafür nichts einstellen — es läuft im Hintergrund: Die Route wird

@@ -34,6 +34,35 @@ navigateur.
 Vérifiez vous-même la **licence / l’usage équitable** de chaque moteur. La démo
 FOSSGIS et l’offre gratuite de GraphHopper sont à débit limité.
 
+### Configurer GraphHopper (pas à pas)
+
+Après avoir créé un [compte GraphHopper](https://www.graphhopper.com/), la clé
+d’API se trouve dans le tableau de bord GraphHopper. Dans l’espace d’administration
+Tourlocate, sous **« Services/Intégrations » → « Routing (itinéraire routier) »** :
+
+1. Passer le **moteur (Engine)** de « Standard (démo FOSSGIS-OSRM) » à
+   **« GraphHopper »**.
+2. Saisir l’**URL de base** : `https://graphhopper.com/api/1`
+   (la base **avant** `/route`, sans `/route` à la fin).
+3. Coller la **clé d’API** de votre tableau de bord GraphHopper.
+4. Cocher **« Utiliser le proxy serveur pour la clé »** (recommandé — voir ci-dessus).
+5. **Enregistrer**. Dans l’éditeur, créer un parcours avec le mode de liaison
+   **« Route »** ; après l’enregistrement, **recharger** le navigateur de force
+   (Ctrl/Cmd + Maj + R) pour charger la nouvelle configuration.
+
+![Espace d’administration : routing réglé sur GraphHopper — moteur « GraphHopper », URL de base https://graphhopper.com/api/1, clé d’API et proxy serveur activé.](../../../../assets/graphhopper-admin.png)
+
+:::danger[Erreur fréquente : le moteur reste sur « Standard »]
+Il ne suffit **pas** de saisir seulement l’URL et la clé. Tant que le **moteur**
+est réglé sur « Standard (démo FOSSGIS-OSRM) », l’application continue de router
+via **OSRM** et ignore vos paramètres GraphHopper — le tableau de bord GraphHopper
+affiche alors **0 requête/crédit**. Réglez d’abord le **moteur** sur « GraphHopper ».
+:::
+
+Vous pouvez vérifier que cela fonctionne dans le tableau de bord GraphHopper sous
+**Analytics/Usage** : après quelques calculs d’itinéraire, le nombre de requêtes
+augmente. (Avec le routing par tronçons, **chaque** segment compte pour une requête.)
+
 ## Itinéraire par tronçons (automatique)
 
 Rien à configurer ici — cela fonctionne en arrière-plan : le tracé est calculé

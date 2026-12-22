@@ -34,6 +34,35 @@ navegador.
 Comprueba tú mismo la **licencia / uso razonable** de cada motor. La demo FOSSGIS
 y el plan gratuito de GraphHopper tienen límite de peticiones.
 
+### Configurar GraphHopper (paso a paso)
+
+Tras crear una [cuenta de GraphHopper](https://www.graphhopper.com/), encontrarás
+la clave de API en el panel de GraphHopper. En el área de administración de
+Tourlocate, en **«Servicios/Integraciones» → «Routing (ruta por carretera)»**:
+
+1. Cambia el **motor (Engine)** de «Predeterminado (demo FOSSGIS-OSRM)» a
+   **«GraphHopper»**.
+2. Introduce la **URL base**: `https://graphhopper.com/api/1`
+   (la base **antes** de `/route`, sin `/route` al final).
+3. Pega la **clave de API** de tu panel de GraphHopper.
+4. Marca **«Usar el proxy del servidor para la clave»** (recomendado — ver arriba).
+5. **Guarda**. En el editor, crea una ruta con el modo de conexión **«Route»**;
+   tras guardar, **recarga** el navegador de forma forzada (Ctrl/Cmd + Mayús + R)
+   para que se cargue la nueva configuración.
+
+![Área de administración: routing configurado en GraphHopper — motor «GraphHopper», URL base https://graphhopper.com/api/1, clave de API y proxy del servidor activado.](../../../../assets/graphhopper-admin.png)
+
+:::danger[Error frecuente: el motor sigue en «Predeterminado»]
+**No** basta con introducir solo la URL y la clave. Mientras el **motor** esté en
+«Predeterminado (demo FOSSGIS-OSRM)», la aplicación sigue enrutando por **OSRM** e
+ignora tus ajustes de GraphHopper — el panel de GraphHopper mostrará entonces
+**0 peticiones/créditos**. Pon primero el **motor** en «GraphHopper».
+:::
+
+Puedes comprobar si funciona en el panel de GraphHopper, en **Analytics/Usage**:
+tras unos cálculos de ruta, el número de peticiones aumenta. (Con el routing por
+tramos, **cada** tramo cuenta como una petición.)
+
 ## Rutas por tramos (automático)
 
 Aquí no hay nada que configurar — funciona en segundo plano: el trazado se
