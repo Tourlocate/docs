@@ -76,22 +76,62 @@ ignora tus ajustes de GraphHopper — el panel de GraphHopper mostrará entonces
 :::
 
 Puedes comprobar si funciona en el panel de GraphHopper, en **Analytics/Usage**:
-tras unos cálculos de ruta, el número de peticiones aumenta. (Con el routing por
-tramos, **cada** tramo cuenta como una petición.)
+tras unos cálculos de ruta, el número de peticiones aumenta. (Cuenta **cada
+petición** — según el tamaño de bloque, una petición cubre varios tramos, ver
+abajo.)
 
-## Rutas por tramos (automático)
+## Rutas por tramos y agrupación (automático)
 
-Aquí no hay nada que configurar — funciona en segundo plano: el trazado se
-calcula **por tramos** (de punto a punto) y se almacena en caché. Ventajas:
+Aquí no hay nada que configurar — funciona en segundo plano. El trazado se calcula
+**por tramos** (de punto a punto), se almacena en caché y se consulta **en bloques**:
 
 - Al mover o añadir un punto, solo se recalculan los **tramos adyacentes** — no
   toda la ruta.
-- El **límite de 5 puntos** del plan gratuito de GraphHopper ya no importa (cada
-  petición tiene solo dos puntos).
+- Varios tramos consecutivos aún no guardados se **agrupan en una única petición
+  multipunto** y luego la respuesta se vuelve a dividir por tramos. Así, el
+  **primer cálculo completo cuesta solo una fracción de las peticiones** (en vez
+  de una por tramo), mientras que la edición sigue siendo económica.
 - En modo proxy, el servidor almacena en caché las respuestas correctas
   (`route_cache`, 30 días) **entre usuarios** → menos llamadas a la API.
 - El editor guarda la geometría de la ruta con la presentación: al volver a
   abrirla no se recalcula nada (mientras motor/perfil sigan iguales).
+
+### Tamaño de bloque (agrupar peticiones)
+
+Cuántos tramos van como máximo en **una** petición lo controla **«Max. waypoints
+per routing request»**. **Vacío = automático** según el motor (GraphHopper
+gratuito **5**, tu propio OSRM/Valhalla bastante más).
+
+- **Más alto** = menos peticiones = menos carga/créditos — ideal cuando la ruta
+  apenas se edita ya.
+- A cambio, un bloque fallido afecta a **más tramos a la vez**.
+- **GraphHopper gratuito permite como máximo 5 puntos** — no introduzcas ahí nada
+  mayor (las instancias propias toleran más).
+
+La edición sigue siendo económica en cualquier caso: gracias a la división por
+tramos, incluso con un tamaño de bloque grande solo se recalculan los tramos
+**modificados**.
+
+### Comportamiento ante error / cuota agotada
+
+Si el motor rechaza un tramo (p. ej. cuota diaria agotada, un límite de peticiones
+temporal), **«Behavior on error / exhausted quota»** controla qué ocurre:
+
+- **Línea recta (predeterminado):** los tramos afectados se dibujan **rectos** —
+  de forma transparente, y **no se usa ningún otro servicio sin preguntar**. Los
+  tramos ya calculados mantienen su ruta real; tras reiniciarse la cuota, el
+  routing normal se reanuda automáticamente. En la indicación de ruta aparece un
+  breve aviso.
+- **Motor alternativo:** los tramos afectados se intentan con el **motor
+  alternativo** configurado en **«Rutas híbridas»** (normalmente FOSSGIS-OSRM, sin
+  clave). Así se conserva una ruta real por carretera aunque la cuota del motor
+  principal esté agotada.
+
+:::note
+La «línea recta» es deliberadamente el valor predeterminado: es el comportamiento
+más honesto y no consume ninguna cuota de terceros. El «motor alternativo» es
+opcional — comprueba tú mismo las condiciones de uso razonable del motor alternativo.
+:::
 
 ## Rutas híbridas (región + alternativa)
 
