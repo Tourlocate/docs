@@ -71,21 +71,58 @@ ignores your GraphHopper settings — the GraphHopper dashboard then shows
 
 You can check whether it works in the GraphHopper dashboard under
 **Analytics/Usage**: after a few route calculations the request count goes up.
-(With segment-wise routing, **each** leg counts as one request.)
+(**Each request** counts — depending on the batch size, one request covers
+several segments, see below.)
 
-## Segment-wise routing (automatic)
+## Segment-wise routing & batching (automatic)
 
-Nothing to configure here — it runs in the background: the route is computed
-**per segment** (stop to stop) and cached. Benefits:
+Nothing to configure here — it runs in the background. The route is computed
+**per segment** (stop to stop), cached, and queried in **batches**:
 
 - When you move or add a stop, only the **adjacent segments** are recomputed —
   not the whole tour.
-- GraphHopper’s free-tier **5-waypoint limit** no longer matters (each request
-  has only two waypoints).
+- Several consecutive, not-yet-stored segments are **bundled into a single
+  multi-waypoint request**, and the response is split back per segment. So the
+  **first full calculation costs only a fraction of the requests** (instead of one
+  per segment), while editing stays cheap.
 - In proxy mode the server caches successful responses (`route_cache`, 30 days)
   **across users** → fewer API calls.
 - The editor stores the route geometry with the presentation: reopening it
   re-routes nothing (as long as engine/profile stay the same).
+
+### Batch size (bundling requests)
+
+How many segments go into **one** request is controlled by **“Max. waypoints per
+routing request”**. **Empty = automatic** per engine (GraphHopper free **5**,
+your own OSRM/Valhalla much more).
+
+- **Higher** = fewer requests = less load/credits — ideal when the tour is barely
+  edited anymore.
+- But one failed block then affects **more segments at once**.
+- **GraphHopper free allows at most 5 waypoints** — don’t enter anything higher
+  there (own instances tolerate more).
+
+Editing stays cheap either way: thanks to the per-segment split, even with a large
+batch size only **changed** segments are re-routed.
+
+### Behavior on error / exhausted quota
+
+If the engine rejects a segment (e.g. daily quota used up, a brief rate limit),
+**“Behavior on error / exhausted quota”** controls what happens:
+
+- **Straight line (default):** the affected segments are drawn **straight** —
+  transparent, and **no other service is used unasked**. Already computed segments
+  keep their real route; after the quota resets, normal routing resumes
+  automatically. A short note appears in the route display.
+- **Fallback engine:** the affected segments are tried via the **fallback engine**
+  configured under **“Hybrid routing”** (typically FOSSGIS-OSRM, key-less). That
+  keeps a real road route even when the primary engine’s quota is exhausted.
+
+:::note
+“Straight line” is deliberately the default: it is the most honest behavior and
+consumes no third-party quota. “Fallback engine” is opt-in — check the fallback
+engine’s fair-use terms yourself.
+:::
 
 ## Hybrid routing (region + fallback)
 

@@ -72,23 +72,63 @@ ignoriert deine GraphHopper-Angaben — im GraphHopper-Dashboard erscheinen dann
 :::
 
 Ob es greift, siehst du im GraphHopper-Dashboard unter **Analytics/Usage**:
-Nach ein paar Routenberechnungen steigt dort die Zahl der Anfragen. (Beim
-abschnittsweisen Routing zählt **jeder** Streckenabschnitt als eine Anfrage.)
+Nach ein paar Routenberechnungen steigt dort die Zahl der Anfragen. (Es zählt
+**jede Anfrage** — je nach Blockgröße deckt eine Anfrage mehrere Abschnitte ab,
+s. u.)
 
-## Abschnittsweises Routing (automatisch)
+## Abschnittsweises Routing & Bündelung (automatisch)
 
-Du musst dafür nichts einstellen — es läuft im Hintergrund: Die Route wird
-**pro Abschnitt** (von Station zu Station) berechnet und zwischengespeichert.
-Vorteile:
+Du musst dafür nichts einstellen — es läuft im Hintergrund. Die Route wird
+**pro Abschnitt** (von Station zu Station) berechnet, zwischengespeichert und
+beim Routen **gebündelt** abgefragt:
 
 - Verschiebst oder ergänzt du eine Station, werden **nur die angrenzenden
   Abschnitte** neu berechnet — nicht die ganze Tour.
-- Das **5-Wegpunkte-Limit** des GraphHopper-Free-Tarifs spielt keine Rolle mehr
-  (jede Anfrage hat nur zwei Wegpunkte).
+- Mehrere zusammenhängende, noch nicht gespeicherte Abschnitte werden zu **einer
+  einzigen Mehrpunkt-Anfrage gebündelt** und die Antwort danach wieder pro
+  Abschnitt zerlegt. So kostet die **erste Vollberechnung nur einen Bruchteil der
+  Anfragen** (statt einer pro Abschnitt), während das Bearbeiten günstig bleibt.
 - Beim Proxy-Betrieb cacht der Server erfolgreiche Antworten
   (`route_cache`, 30 Tage) **über Nutzer hinweg** → weniger API-Aufrufe.
 - Der Editor speichert die Routen-Geometrie mit der Präsentation: Öffnet man sie
   erneut, wird nichts neu geroutet (solange Engine/Profil gleich bleiben).
+
+### Blockgröße (Anfragen bündeln)
+
+Wie viele Abschnitte maximal in **eine** Anfrage wandern, steuert **„Max.
+Wegpunkte pro Routing-Anfrage"**. **Leer = automatisch** je Engine
+(GraphHopper-Free **5**, eigener OSRM/Valhalla deutlich mehr).
+
+- **Höher** = weniger Anfragen = weniger Rechenlast/Credits — ideal, wenn an der
+  Tour kaum noch etwas geändert wird.
+- Ein fehlgeschlagener Block betrifft dafür **mehr Abschnitte auf einmal**.
+- **GraphHopper-Free erlaubt maximal 5 Wegpunkte** — trage dort nichts Höheres
+  ein (eigene Instanzen vertragen mehr).
+
+Das Bearbeiten bleibt in jedem Fall günstig: Dank der Zerlegung je Abschnitt
+müssen auch bei großer Blockgröße nur **geänderte** Abschnitte neu geroutet werden.
+
+### Verhalten bei Fehler / erschöpftem Kontingent
+
+Lehnt die Engine einen Abschnitt ab (z. B. Tages-Kontingent aufgebraucht,
+kurzzeitiges Rate-Limit), steuert **„Verhalten bei Fehler / erschöpftem
+Kontingent"**, was passiert:
+
+- **Luftlinie (Standard):** die betroffenen Abschnitte werden **gerade**
+  gezeichnet — transparent, und es wird **kein anderer Dienst ungefragt belastet**.
+  Bereits berechnete Abschnitte bleiben als echte Route erhalten; nach dem
+  Kontingent-Reset wird automatisch wieder normal geroutet. In der Routen-Anzeige
+  erscheint ein kurzer Hinweis.
+- **Fallback-Engine:** die betroffenen Abschnitte werden über die unter
+  **„Hybrid-Routing"** konfigurierte **Fallback-Engine** versucht (üblich:
+  FOSSGIS-OSRM, key-los). So bleibt eine echte Straßenroute erhalten, auch wenn
+  das Kontingent der Primär-Engine erschöpft ist.
+
+:::note
+„Luftlinie" ist bewusst der Standard: Es ist das ehrlichste Verhalten und
+verbraucht keine fremden Kontingente. „Fallback-Engine" ist opt-in — prüfe die
+Fair-Use-Bedingungen der Fallback-Engine selbst.
+:::
 
 ## Hybrid-Routing (Region + Fallback)
 

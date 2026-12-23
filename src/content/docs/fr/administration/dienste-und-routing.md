@@ -78,21 +78,61 @@ affiche alors **0 requête/crédit**. Réglez d’abord le **moteur** sur « Gra
 
 Vous pouvez vérifier que cela fonctionne dans le tableau de bord GraphHopper sous
 **Analytics/Usage** : après quelques calculs d’itinéraire, le nombre de requêtes
-augmente. (Avec le routing par tronçons, **chaque** segment compte pour une requête.)
+augmente. (**Chaque requête** compte — selon la taille de bloc, une requête couvre
+plusieurs tronçons, voir ci-dessous.)
 
-## Itinéraire par tronçons (automatique)
+## Itinéraire par tronçons & regroupement (automatique)
 
-Rien à configurer ici — cela fonctionne en arrière-plan : le tracé est calculé
-**par tronçon** (d’un point à l’autre) et mis en cache. Avantages :
+Rien à configurer ici — cela fonctionne en arrière-plan. Le tracé est calculé
+**par tronçon** (d’un point à l’autre), mis en cache et interrogé **par lots** :
 
 - Lorsque vous déplacez ou ajoutez un point, seuls les **tronçons adjacents**
   sont recalculés — pas tout le parcours.
-- La **limite de 5 points** de l’offre gratuite de GraphHopper n’a plus
-  d’importance (chaque requête n’a que deux points).
+- Plusieurs tronçons consécutifs non encore enregistrés sont **regroupés en une
+  seule requête multipoint**, puis la réponse est redécoupée par tronçon. Ainsi,
+  le **premier calcul complet ne coûte qu’une fraction des requêtes** (au lieu
+  d’une par tronçon), tandis que l’édition reste économique.
 - En mode proxy, le serveur met en cache les réponses réussies (`route_cache`,
   30 jours) **entre les utilisateurs** → moins d’appels d’API.
 - L’éditeur enregistre la géométrie du tracé avec la présentation : en la
   rouvrant, rien n’est recalculé (tant que moteur/profil restent identiques).
+
+### Taille de bloc (regroupement des requêtes)
+
+Le nombre de tronçons placés dans **une** requête est réglé par **« Max.
+waypoints per routing request »**. **Vide = automatique** selon le moteur
+(GraphHopper gratuit **5**, votre propre OSRM/Valhalla bien plus).
+
+- **Plus élevé** = moins de requêtes = moins de charge/crédits — idéal lorsque le
+  parcours n’est presque plus modifié.
+- En revanche, un bloc en échec concerne **plus de tronçons à la fois**.
+- **GraphHopper gratuit autorise au maximum 5 points** — n’y saisissez rien de
+  plus élevé (les instances propres en tolèrent davantage).
+
+L’édition reste économique dans tous les cas : grâce au redécoupage par tronçon,
+même avec une grande taille de bloc, seuls les tronçons **modifiés** sont
+recalculés.
+
+### Comportement en cas d’erreur / de quota épuisé
+
+Si le moteur refuse un tronçon (p. ex. quota quotidien épuisé, limite de débit
+passagère), **« Behavior on error / exhausted quota »** détermine ce qui se passe :
+
+- **Ligne droite (par défaut) :** les tronçons concernés sont tracés en **ligne
+  droite** — de façon transparente, et **aucun autre service n’est sollicité sans
+  demande**. Les tronçons déjà calculés gardent leur itinéraire réel ; après la
+  réinitialisation du quota, le routage normal reprend automatiquement. Un bref
+  avis apparaît dans l’affichage de l’itinéraire.
+- **Moteur de repli :** les tronçons concernés sont tentés via le **moteur de
+  repli** configuré sous **« Itinéraire hybride »** (typiquement FOSSGIS-OSRM,
+  sans clé). Cela conserve un véritable itinéraire routier même lorsque le quota
+  du moteur principal est épuisé.
+
+:::note
+La « ligne droite » est délibérément la valeur par défaut : c’est le comportement
+le plus honnête et il ne consomme aucun quota tiers. Le « moteur de repli » est
+optionnel — vérifiez vous-même les conditions d’usage équitable du moteur de repli.
+:::
 
 ## Itinéraire hybride (région + repli)
 
