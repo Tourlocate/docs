@@ -149,12 +149,46 @@ wäre im Editor-Quelltext sichtbar. Üblicher (und empfohlener) Fallback ist der
 **FOSSGIS-OSRM-Standard** (key-los, weltweit).
 :::
 
+## Suche (Geocoder)
+
+Das Suchfeld (oben links) findet Adressen und Orte. Die Suchmaschine ist unter
+**„Dienste/Integrationen" → „Suche (Geocoder)"** wählbar:
+
+- **Nominatim** (Standard): präzise Adress- und Ortssuche; Treffer erscheinen,
+  sobald man **Enter** drückt.
+- **Photon** (Komoot): auf **Tippvervollständigung** ausgelegt — Vorschläge
+  erscheinen schon **beim Tippen**, tippfehlertolerant und flüssig (so wie es
+  osmapp macht). Angenehm für die schnelle Adresssuche mit Straße und Hausnummer.
+
+Beide sind key-los. **Leer lassen** = öffentliche Instanz
+(`nominatim.openstreetmap.org` bzw. `photon.komoot.io`); für eine eigene Instanz
+die Basis-URL eintragen (bei Photon **ohne** `/api` am Ende).
+
+:::caution[Fair-Use]
+Die öffentlichen Endpunkte haben Nutzungsgrenzen. Für intensiven Betrieb eine
+**eigene Instanz** aufsetzen. Lizenz/Nutzungsbedingungen selbst prüfen — ohne Gewähr.
+:::
+
 ## Orte in der Nähe (Overpass)
 
 Overpass fragt die **OpenStreetMap-Datenbank** ab und findet Orte/Objekte nach
-Kategorie oder Tag (Museen, Aussichtspunkte, Defibrillatoren …), die man als
-Stationen übernehmen kann. Unter **„Orte in der Nähe (OSM)"** freischalten und
-optional einen **Endpunkt** eintragen.
+Kategorie oder frei eingegebenem **OSM-Tag** (Museen, Aussichtspunkte,
+Defibrillatoren …), die man als Stationen übernehmen kann. Unter **„Orte in der
+Nähe (OSM)"** freischalten und optional einen **Endpunkt** eintragen.
+
+Zwei Einstiege im Editor (beide nur bei freigeschaltetem Overpass):
+
+- Der Knopf **📍 „Orte entdecken"** (rechts oben auf der Karte): Kategorie wählen
+  (oder eigenes Tag) → Treffer im sichtbaren Ausschnitt.
+- Das **Suchfeld**: Tippt man einen Kategoriebegriff („Defibrillator", „Café" …),
+  erscheint neben den Adressen ein Kategorie-Eintrag „— im Ausschnitt".
+
+Die Treffer erscheinen **als Liste und zugleich als anklickbare Marker auf der
+Karte** (Liste und Karte sind verknüpft) — so sieht man, *wo* sie liegen, und
+pickt gezielt die gewünschten für die Tour heraus. Auch **unbenannte** Objekte
+werden gefunden: Defibrillatoren, Bänke, Trinkwasser u. Ä. haben in OSM selten
+einen `name`-Tag — sie bekommen den Kategorienamen plus ein Detail (z. B.
+Betreiber oder Adresse), statt wie früher ganz unter den Tisch zu fallen.
 
 :::caution[Eigenen Endpunkt empfohlen]
 Die öffentliche Instanz `overpass-api.de` ist häufig überlastet (Fehler
