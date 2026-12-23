@@ -201,6 +201,15 @@ OSM-Auszug) und dessen URL hier eintragen. Der Endpunkt muss **CORS** erlauben
 (die Abfrage läuft direkt aus dem Browser).
 :::
 
+:::note[Automatisches Failover (EU)]
+Tourlocate fragt die Instanzen **der Reihe nach** ab: zuerst deinen Endpunkt
+(falls gesetzt), dann eingebaute öffentliche **EU-Instanzen** (`overpass-api.de`
+und `overpass.private.coffee` — beide key-los, mit weltweiten Daten). Ist eine
+überlastet (429/5xx) oder nicht erreichbar, wird automatisch die nächste versucht.
+„Overpass nicht erreichbar" tritt dadurch kaum noch auf — ein **eigener** Server
+bleibt aber die schnellste Variante und steht in der Kette an erster Stelle.
+:::
+
 ## Straßenfotos & Wikipedia
 
 - **Panoramax** (key-los, CC-BY-SA) und optional **Mapillary** (Token
