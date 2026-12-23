@@ -206,6 +206,15 @@ de OSM) e introduce su URL aquí. El endpoint debe permitir **CORS** (la consult
 sale directamente del navegador).
 :::
 
+:::note[Conmutación automática (UE)]
+Tourlocate consulta las instancias **por orden**: primero tu endpoint (si está
+configurado) y luego **instancias públicas de la UE** integradas
+(`overpass-api.de` y `overpass.private.coffee` — sin clave, con datos mundiales).
+Si una está saturada (429/5xx) o no disponible, se prueba automáticamente la
+siguiente. Por eso «Overpass no disponible» casi no ocurre — pero tu **propio**
+servidor sigue siendo la opción más rápida y encabeza la cadena.
+:::
+
 ## Fotos de calle y Wikipedia
 
 - **Panoramax** (sin clave, CC-BY-SA) y, opcionalmente, **Mapillary** (requiere

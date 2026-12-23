@@ -209,6 +209,16 @@ OSM régional) et saisissez son URL ici. Le point d’accès doit autoriser **CO
 (la requête part directement du navigateur).
 :::
 
+:::note[Bascule automatique (UE)]
+Tourlocate interroge les instances **dans l’ordre** : d’abord votre point d’accès
+(s’il est défini), puis des **instances publiques de l’UE** intégrées
+(`overpass-api.de` et `overpass.private.coffee` — sans clé, avec des données
+mondiales). Si l’une est surchargée (429/5xx) ou indisponible, la suivante est
+essayée automatiquement. « Overpass indisponible » ne se produit donc presque
+plus — mais votre **propre** serveur reste l’option la plus rapide et figure en
+tête de la chaîne.
+:::
+
 ## Photos de rue et Wikipédia
 
 - **Panoramax** (sans clé, CC-BY-SA) et éventuellement **Mapillary** (jeton

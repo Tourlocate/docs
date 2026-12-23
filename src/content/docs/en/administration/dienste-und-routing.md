@@ -194,6 +194,15 @@ its URL here. The endpoint must allow **CORS** (the query runs directly from the
 browser).
 :::
 
+:::note[Automatic failover (EU)]
+Tourlocate queries the instances **in order**: your endpoint first (if set), then
+built-in public **EU instances** (`overpass-api.de` and `overpass.private.coffee`
+— both key-less, with worldwide data). If one is overloaded (429/5xx) or
+unreachable, the next is tried automatically. “Overpass unavailable” therefore
+rarely happens — but your **own** server remains the fastest option and sits first
+in the chain.
+:::
+
 ## Street photos & Wikipedia
 
 - **Panoramax** (key-less, CC-BY-SA) and optionally **Mapillary** (token
