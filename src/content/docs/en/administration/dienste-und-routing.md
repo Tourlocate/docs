@@ -143,12 +143,45 @@ be visible in the editor source. The usual (and recommended) fallback is the
 **FOSSGIS OSRM default** (key-less, worldwide).
 :::
 
+## Search (geocoder)
+
+The search box (top left) finds addresses and places. The search engine is
+selectable under **“Services/Integrations” → “Search (geocoder)”**:
+
+- **Nominatim** (default): precise address and place search; results appear once
+  you press **Enter**.
+- **Photon** (Komoot): built for **type-ahead** — suggestions appear **while you
+  type**, typo-tolerant and smooth (the way osmapp does it). Pleasant for quick
+  address search with street and house number.
+
+Both are key-less. **Leave empty** = public instance
+(`nominatim.openstreetmap.org` or `photon.komoot.io`); for your own instance enter
+the base URL (for Photon **without** a trailing `/api`).
+
+:::caution[Fair use]
+The public endpoints have usage limits. For heavy use run your **own instance**.
+Check license / terms yourself — no warranty.
+:::
+
 ## Nearby places (Overpass)
 
 Overpass queries the **OpenStreetMap database** and finds places/objects by
-category or tag (museums, viewpoints, defibrillators …) that can be added as
-stops. Enable it under **“Nearby places (OSM)”** and optionally enter an
+category or a free **OSM tag** (museums, viewpoints, defibrillators …) that can be
+added as stops. Enable it under **“Nearby places (OSM)”** and optionally enter an
 **endpoint**.
+
+Two entry points in the editor (both only when Overpass is enabled):
+
+- The **📍 “Discover nearby places”** button (top right on the map): pick a
+  category (or your own tag) → matches in the current view.
+- The **search box**: type a category term (“defibrillator”, “café” …) and a
+  category entry “— in view” appears alongside the addresses.
+
+Results appear **both as a list and as clickable markers on the map** (list and
+map are linked) — so you can see *where* they are and pick the ones you want for
+the tour. **Unnamed** objects are found too: defibrillators, benches, drinking
+water etc. rarely have a `name` tag in OSM — they get the category name plus a
+detail (e.g. operator or address) instead of being dropped as before.
 
 :::caution[Own endpoint recommended]
 The public instance `overpass-api.de` is often overloaded (error

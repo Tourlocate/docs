@@ -153,12 +153,50 @@ serait visible dans le source de l’éditeur. Le repli habituel (et recommandé
 le **moteur FOSSGIS OSRM par défaut** (sans clé, mondial).
 :::
 
+## Recherche (géocodeur)
+
+Le champ de recherche (en haut à gauche) trouve des adresses et des lieux. Le
+moteur de recherche est sélectionnable sous **« Services/Intégrations » →
+« Recherche (géocodeur) »** :
+
+- **Nominatim** (par défaut) : recherche précise d’adresses et de lieux ; les
+  résultats apparaissent dès que l’on appuie sur **Entrée**.
+- **Photon** (Komoot) : conçu pour l’**autocomplétion** — les suggestions
+  apparaissent **pendant la frappe**, tolérant aux fautes et fluide (comme le fait
+  osmapp). Agréable pour la recherche rapide d’adresses avec rue et numéro.
+
+Les deux sont sans clé. **Laisser vide** = instance publique
+(`nominatim.openstreetmap.org` ou `photon.komoot.io`) ; pour votre propre instance,
+saisissez l’URL de base (pour Photon **sans** `/api` à la fin).
+
+:::caution[Usage équitable]
+Les points d’accès publics ont des limites d’utilisation. Pour un usage intensif,
+hébergez votre **propre instance**. Vérifiez vous-même la licence / les conditions
+— sans garantie.
+:::
+
 ## Lieux à proximité (Overpass)
 
-Overpass interroge la **base de données OpenStreetMap** et trouve des
-lieux/objets par catégorie ou tag (musées, points de vue, défibrillateurs …) que
-l’on peut reprendre comme points. Activez-le sous **« Lieux à proximité (OSM) »**
-et saisissez éventuellement un **point d’accès**.
+Overpass interroge la **base de données OpenStreetMap** et trouve des lieux/objets
+par catégorie ou par **tag OSM** libre (musées, points de vue, défibrillateurs …)
+que l’on peut reprendre comme points. Activez-le sous **« Lieux à proximité
+(OSM) »** et saisissez éventuellement un **point d’accès**.
+
+Deux entrées dans l’éditeur (uniquement si Overpass est activé) :
+
+- Le bouton **📍 « Découvrir les lieux à proximité »** (en haut à droite sur la
+  carte) : choisir une catégorie (ou son propre tag) → résultats dans la vue
+  actuelle.
+- Le **champ de recherche** : en tapant un terme de catégorie
+  (« défibrillateur », « café » …), une entrée de catégorie « — dans la vue »
+  apparaît à côté des adresses.
+
+Les résultats apparaissent **à la fois sous forme de liste et de marqueurs
+cliquables sur la carte** (liste et carte sont liées) — on voit ainsi *où* ils se
+trouvent et on sélectionne précisément ceux que l’on veut pour le parcours. Les
+objets **sans nom** sont également trouvés : défibrillateurs, bancs, eau potable,
+etc. ont rarement un tag `name` dans OSM — ils reçoivent le nom de la catégorie
+plus un détail (p. ex. exploitant ou adresse), au lieu d’être ignorés comme avant.
 
 :::caution[Point d’accès propre recommandé]
 L’instance publique `overpass-api.de` est souvent surchargée (erreur

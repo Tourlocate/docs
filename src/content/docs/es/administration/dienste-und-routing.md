@@ -152,12 +152,48 @@ alternativa sería visible en el código del editor. La alternativa habitual (y
 recomendada) es el **motor FOSSGIS OSRM predeterminado** (sin clave, mundial).
 :::
 
+## Búsqueda (geocodificador)
+
+El cuadro de búsqueda (arriba a la izquierda) encuentra direcciones y lugares. El
+motor de búsqueda se elige en **«Servicios/Integraciones» → «Búsqueda
+(geocodificador)»**:
+
+- **Nominatim** (predeterminado): búsqueda precisa de direcciones y lugares; los
+  resultados aparecen al pulsar **Intro**.
+- **Photon** (Komoot): pensado para **autocompletado** — las sugerencias aparecen
+  **mientras escribes**, tolerante a erratas y fluido (como lo hace osmapp).
+  Cómodo para la búsqueda rápida de direcciones con calle y número.
+
+Ambos son sin clave. **Dejar vacío** = instancia pública
+(`nominatim.openstreetmap.org` o `photon.komoot.io`); para tu propia instancia,
+introduce la URL base (en Photon **sin** `/api` al final).
+
+:::caution[Uso razonable]
+Los endpoints públicos tienen límites de uso. Para un uso intensivo, aloja tu
+**propia instancia**. Comprueba tú mismo la licencia / las condiciones — sin garantía.
+:::
+
 ## Lugares cercanos (Overpass)
 
-Overpass consulta la **base de datos de OpenStreetMap** y encuentra
-lugares/objetos por categoría o etiqueta (museos, miradores, desfibriladores …)
+Overpass consulta la **base de datos de OpenStreetMap** y encuentra lugares/objetos
+por categoría o por **etiqueta OSM** libre (museos, miradores, desfibriladores …)
 que se pueden añadir como puntos. Actívalo en **«Lugares cercanos (OSM)»** e
 introduce opcionalmente un **endpoint**.
+
+Dos vías en el editor (solo con Overpass activado):
+
+- El botón **📍 «Descubrir lugares cercanos»** (arriba a la derecha en el mapa):
+  elige una categoría (o tu propia etiqueta) → resultados en la vista actual.
+- El **cuadro de búsqueda**: al escribir un término de categoría
+  («desfibrilador», «café» …), aparece una entrada de categoría «— en la vista»
+  junto a las direcciones.
+
+Los resultados aparecen **a la vez como lista y como marcadores en el mapa en los
+que se puede hacer clic** (lista y mapa están enlazados) — así ves *dónde* están y
+eliges justo los que quieres para la ruta. También se encuentran los objetos **sin
+nombre**: desfibriladores, bancos, agua potable, etc. rara vez tienen una etiqueta
+`name` en OSM — reciben el nombre de la categoría más un detalle (p. ej. operador o
+dirección), en lugar de descartarse como antes.
 
 :::caution[Se recomienda un endpoint propio]
 La instancia pública `overpass-api.de` suele estar saturada (error «no
