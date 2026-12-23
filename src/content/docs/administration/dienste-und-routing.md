@@ -188,7 +188,10 @@ Karte** (Liste und Karte sind verknüpft) — so sieht man, *wo* sie liegen, und
 pickt gezielt die gewünschten für die Tour heraus. Auch **unbenannte** Objekte
 werden gefunden: Defibrillatoren, Bänke, Trinkwasser u. Ä. haben in OSM selten
 einen `name`-Tag — sie bekommen den Kategorienamen plus ein Detail (z. B.
-Betreiber oder Adresse), statt wie früher ganz unter den Tisch zu fallen.
+Betreiber oder Adresse), statt wie früher ganz unter den Tisch zu fallen. Über
+**„Mehr Infos"** an einem Treffer öffnet sich ein Detail-Panel mit weiteren
+Angaben (Öffnungszeiten, Kontakt, Foto/Kurztext aus Wikipedia/Wikidata …) — dasselbe
+Panel erreicht man auch per Klick auf ein Objekt der Basiskarte **„OSM interaktiv"**.
 
 :::caution[Eigenen Endpunkt empfohlen]
 Die öffentliche Instanz `overpass-api.de` ist häufig überlastet (Fehler

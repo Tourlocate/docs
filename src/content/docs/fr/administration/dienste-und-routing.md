@@ -197,6 +197,9 @@ trouvent et on sélectionne précisément ceux que l’on veut pour le parcours.
 objets **sans nom** sont également trouvés : défibrillateurs, bancs, eau potable,
 etc. ont rarement un tag `name` dans OSM — ils reçoivent le nom de la catégorie
 plus un détail (p. ex. exploitant ou adresse), au lieu d’être ignorés comme avant.
+**« Plus d’infos »** sur un résultat ouvre un panneau de détails (horaires, contact,
+photo/court texte depuis Wikipédia/Wikidata …) — le même panneau s’ouvre aussi en
+cliquant sur un objet du fond de carte **« OSM interactif »**.
 
 :::caution[Point d’accès propre recommandé]
 L’instance publique `overpass-api.de` est souvent surchargée (erreur
