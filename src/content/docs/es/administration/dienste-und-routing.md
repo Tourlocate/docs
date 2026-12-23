@@ -193,7 +193,10 @@ que se puede hacer clic** (lista y mapa están enlazados) — así ves *dónde* 
 eliges justo los que quieres para la ruta. También se encuentran los objetos **sin
 nombre**: desfibriladores, bancos, agua potable, etc. rara vez tienen una etiqueta
 `name` en OSM — reciben el nombre de la categoría más un detalle (p. ej. operador o
-dirección), en lugar de descartarse como antes.
+dirección), en lugar de descartarse como antes. **«Más información»** en un
+resultado abre un panel de detalles (horario, contacto, foto/texto breve de
+Wikipedia/Wikidata …) — el mismo panel se abre también al hacer clic en un objeto
+del mapa base **«OSM interactivo»**.
 
 :::caution[Se recomienda un endpoint propio]
 La instancia pública `overpass-api.de` suele estar saturada (error «no

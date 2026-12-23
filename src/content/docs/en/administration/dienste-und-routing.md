@@ -181,7 +181,10 @@ Results appear **both as a list and as clickable markers on the map** (list and
 map are linked) — so you can see *where* they are and pick the ones you want for
 the tour. **Unnamed** objects are found too: defibrillators, benches, drinking
 water etc. rarely have a `name` tag in OSM — they get the category name plus a
-detail (e.g. operator or address) instead of being dropped as before.
+detail (e.g. operator or address) instead of being dropped as before. **“More
+info”** on a result opens a detail panel with further details (opening hours,
+contact, photo/short text from Wikipedia/Wikidata …) — the same panel also opens
+when you click an object on the **“OSM interactive”** base map.
 
 :::caution[Own endpoint recommended]
 The public instance `overpass-api.de` is often overloaded (error
