@@ -30,7 +30,8 @@ a dedicated partition** — the commented line in the `docker-compose.yml`. The
 
 **SQLite is enough** for several hundred accounts. The bottleneck is not the
 number of users but concurrent **writers** (only one writer; with WAL readers and
-writers don't block each other). Write-heavy: live-location sharing, photo
+writers don't block each other). Write-heavy: live-location sharing (a bit more with track recording —
+debounced, per-session cap), photo
 upload, editor autosave. A real DB server (Postgres/MySQL) only pays off with
 thousands of permanently very active concurrent writers — and costs the
 single-file backup simplicity. Until then, stay on SQLite.

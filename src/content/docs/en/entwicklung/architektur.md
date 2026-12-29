@@ -11,11 +11,13 @@ description: Overview of the three project parts and where the details live.
   are only the view. Details in `CLAUDE.md`.
 - **Multi-user edition** (`app/`, PHP + SQLite) — login/admin/TOTP, presentations,
   upload, share links (`view.php`), WebDAV import cron, email/password reset,
-  web-based live-location sharing. Architecture and security model in
+  web-based live-location sharing (optionally with track recording → GPX or
+  directly as a presentation). Architecture and security model in
   `app/DESIGN.md`.
 - **Native Android app** (Capacitor, repo `tourlocate-android`) — a thin shell
   that loads the web app from the server; native extras: live-location
-  foreground service, photo-to-album, server selection.
+  foreground service (shares/records even with the screen locked), saving to the
+  Download folder, photo-to-album, server selection.
 
 ## Conventions
 

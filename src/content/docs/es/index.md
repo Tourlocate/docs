@@ -11,7 +11,7 @@ presentación. Consta de tres partes:
   a la vez, la demo pública.
 - **Versión multiusuario** (`app/`, PHP + SQLite) — inicio de sesión, admin,
   presentaciones, subida de fotos, enlaces para compartir, importación WebDAV,
-  compartir la ubicación en tiempo real.
+  compartir la ubicación en tiempo real (opcionalmente con grabación de ruta).
 - **Aplicación Android nativa** (Capacitor) — una carcasa fina alrededor de la
   aplicación web.
 

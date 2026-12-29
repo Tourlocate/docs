@@ -13,11 +13,13 @@ description: Vue d'ensemble des trois parties du projet et où en trouver les d�
 - **Version multi-utilisateurs** (`app/`, PHP + SQLite) — connexion/admin/TOTP,
   présentations, envoi, liens de partage (`view.php`), cron d'import WebDAV,
   réinitialisation e-mail/mot de passe, partage de position en temps réel côté
-  web. Architecture et modèle de sécurité dans `app/DESIGN.md`.
+  web (avec enregistrement de trace en option → GPX ou directement en
+  présentation). Architecture et modèle de sécurité dans `app/DESIGN.md`.
 - **Application Android native** (Capacitor, dépôt `tourlocate-android`) — une
   fine coque qui charge l'application web depuis le serveur ; ajouts natifs :
-  service de premier plan pour la position en temps réel, photo vers l'album,
-  choix du serveur.
+  service de premier plan pour la position en temps réel (partage/enregistre même
+  écran verrouillé), enregistrement dans le dossier Téléchargements, photo vers
+  l'album, choix du serveur.
 
 ## Conventions
 
