@@ -4,7 +4,7 @@ description: Betrieb, Administration und Architektur von Tourlocate.
 ---
 
 Tourlocate ist ein Werkzeug, um Touren als Folge von Stationen auf einer Karte
-zu planen, mit Fotos zu versehen und als Präsentation zu teilen oder zu
+zu dokumentieren, mit Fotos zu versehen und als Präsentation zu teilen oder zu
 exportieren. Es gibt drei Teile:
 
 - **Statische App** (`index.html` + `js/`) — der No-Build-Kern, zugleich die
