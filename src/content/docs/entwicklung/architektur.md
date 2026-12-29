@@ -11,11 +11,13 @@ description: Überblick über die drei Projektteile und wo die Details stehen.
   Marker sind nur die Ansicht. Details in `CLAUDE.md`.
 - **Multi-User-Version** (`app/`, PHP + SQLite) — Login/Admin/TOTP,
   Präsentationen, Upload, Share-Links (`view.php`), WebDAV-Import-Cron,
-  E-Mail/Passwort-Reset, web-basiertes Live-Standort-Teilen. Architektur- und
+  E-Mail/Passwort-Reset, web-basiertes Live-Standort-Teilen (optional mit
+  Strecken-Aufzeichnung → GPX bzw. direkt als Präsentation). Architektur- und
   Sicherheitsmodell in `app/DESIGN.md`.
 - **Native Android-App** (Capacitor, Repo `tourlocate-android`) — dünne Hülle,
-  lädt die Web-App vom Server; native Zusätze: Live-Standort-Vordergrunddienst,
-  Foto-ins-Album, Server-Auswahl.
+  lädt die Web-App vom Server; native Zusätze: Live-Standort-Vordergrunddienst
+  (teilt/zeichnet auch bei gesperrtem Bildschirm auf), Speichern in den
+  Download-Ordner, Foto-ins-Album, Server-Auswahl.
 
 ## Konventionen
 
