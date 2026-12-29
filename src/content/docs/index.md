@@ -10,7 +10,8 @@ exportieren. Es gibt drei Teile:
 - **Statische App** (`index.html` + `js/`) — der No-Build-Kern, zugleich die
   öffentliche Demo.
 - **Multi-User-Version** (`app/`, PHP + SQLite) — Login, Admin, Präsentationen,
-  Foto-Upload, Share-Links, WebDAV-Import, Live-Standort-Teilen.
+  Foto-Upload, Share-Links, WebDAV-Import, Live-Standort-Teilen (optional mit
+  Strecken-Aufzeichnung).
 - **Native Android-App** (Capacitor) — dünne Hülle um die Web-App.
 
 Diese Dokumentation richtet sich an **Betreiber und Administratoren** der

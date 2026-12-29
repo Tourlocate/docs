@@ -13,11 +13,13 @@ description: Resumen de las tres partes del proyecto y dónde están los detalle
 - **Versión multiusuario** (`app/`, PHP + SQLite) — inicio de sesión/admin/TOTP,
   presentaciones, subida, enlaces para compartir (`view.php`), cron de importación
   WebDAV, restablecimiento de correo/contraseña, compartir la ubicación en tiempo
-  real desde la web. Arquitectura y modelo de seguridad en `app/DESIGN.md`.
+  real desde la web (opcionalmente con grabación de ruta → GPX o directamente
+  como presentación). Arquitectura y modelo de seguridad en `app/DESIGN.md`.
 - **Aplicación Android nativa** (Capacitor, repo `tourlocate-android`) — una
   carcasa fina que carga la aplicación web desde el servidor; extras nativos:
-  servicio en primer plano para la ubicación en tiempo real, foto al álbum,
-  selección de servidor.
+  servicio en primer plano para la ubicación en tiempo real (comparte/graba
+  incluso con la pantalla bloqueada), guardado en la carpeta de Descargas, foto
+  al álbum, selección de servidor.
 
 ## Convenciones
 

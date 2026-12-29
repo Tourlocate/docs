@@ -33,7 +33,8 @@ además.
 **SQLite basta** para varios cientos de cuentas. El cuello de botella no es el
 número de usuarios, sino los **escritores** concurrentes (un solo escritor; con
 WAL, lectores y escritores no se bloquean). Intensivo en escritura: compartir la
-ubicación en tiempo real, subida de fotos, guardado automático del editor. Un
+ubicación en tiempo real (un poco más con la grabación de ruta — con
+antirrebote, límite por sesión), subida de fotos, guardado automático del editor. Un
 servidor de BD real (Postgres/MySQL) solo compensa con miles de escritores muy
 activos de forma permanente y simultánea — y cuesta la sencillez de la copia de
 seguridad en un solo archivo. Hasta entonces, quédate con SQLite.

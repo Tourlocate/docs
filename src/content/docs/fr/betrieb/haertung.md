@@ -33,7 +33,8 @@ commentée dans le `docker-compose.yml`. La
 **SQLite suffit** pour plusieurs centaines de comptes. Le goulot d'étranglement
 n'est pas le nombre d'utilisateurs mais les **écrivains** concurrents (un seul
 écrivain ; avec WAL, lecteurs et écrivains ne se bloquent pas). Gourmand en
-écriture : partage de position en temps réel, envoi de photos, enregistrement
+écriture : partage de position en temps réel (un peu plus avec l'enregistrement
+de trace — anti-rebond, plafond par session), envoi de photos, enregistrement
 automatique de l'éditeur. Un vrai serveur de base (Postgres/MySQL) ne se justifie
 qu'avec des milliers d'écrivains très actifs en permanence et simultanément — et
 coûte la simplicité de la sauvegarde en un seul fichier. D'ici là, restez sur

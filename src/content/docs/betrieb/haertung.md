@@ -31,7 +31,8 @@ auskommentierte Zeile in der `docker-compose.yml`. Das
 
 **SQLite reicht** für mehrere hundert Konten. Flaschenhals ist nicht die
 Nutzerzahl, sondern gleichzeitige **Schreiber** (nur ein Writer; mit WAL
-blockieren sich Leser/Schreiber nicht). Schreibintensiv: Live-Standort-Teilen,
+blockieren sich Leser/Schreiber nicht). Schreibintensiv: Live-Standort-Teilen
+(mit Strecken-Aufzeichnung noch etwas mehr — entprellt, Cap pro Sitzung),
 Foto-Upload, Editor-Autosave. Ein echter DB-Server (Postgres/MySQL) lohnt erst
 bei dauerhaft tausenden zeitgleich sehr aktiven Schreibern — und kostet die
 Ein-Datei-Backup-Einfachheit. Bis dahin bei SQLite bleiben.

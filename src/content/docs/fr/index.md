@@ -11,7 +11,7 @@ forme de présentation. Il comporte trois parties :
   la démo publique.
 - **Version multi-utilisateurs** (`app/`, PHP + SQLite) — connexion, admin,
   présentations, envoi de photos, liens de partage, import WebDAV, partage de
-  position en temps réel.
+  position en temps réel (avec enregistrement de trace en option).
 - **Application Android native** (Capacitor) — une fine coque autour de
   l'application web.
 

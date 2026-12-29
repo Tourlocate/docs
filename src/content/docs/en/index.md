@@ -8,7 +8,7 @@ photos and sharing or exporting them as a presentation. There are three parts:
 
 - **Static app** (`index.html` + `js/`) — the no-build core, and the public demo.
 - **Multi-user edition** (`app/`, PHP + SQLite) — login, admin, presentations,
-  photo upload, share links, WebDAV import, live-location sharing.
+  photo upload, share links, WebDAV import, live-location sharing (optionally with track recording).
 - **Native Android app** (Capacitor) — a thin shell around the web app.
 
 This documentation is aimed at **operators and administrators** of the
