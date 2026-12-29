@@ -3,7 +3,7 @@ title: Documentación de Tourlocate
 description: Operación, administración y arquitectura de Tourlocate.
 ---
 
-Tourlocate es una herramienta para planificar recorridos como una secuencia de
+Tourlocate es una herramienta para documentar recorridos como una secuencia de
 puntos en un mapa, añadirles fotos y compartirlos o exportarlos como
 presentación. Consta de tres partes:
 

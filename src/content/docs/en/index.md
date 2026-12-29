@@ -3,7 +3,7 @@ title: Tourlocate documentation
 description: Operation, administration and architecture of Tourlocate.
 ---
 
-Tourlocate is a tool for planning tours as a sequence of stops on a map, adding
+Tourlocate is a tool for documenting tours as a sequence of stops on a map, adding
 photos and sharing or exporting them as a presentation. There are three parts:
 
 - **Static app** (`index.html` + `js/`) — the no-build core, and the public demo.

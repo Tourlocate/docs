@@ -3,7 +3,7 @@ title: Documentation Tourlocate
 description: Exploitation, administration et architecture de Tourlocate.
 ---
 
-Tourlocate est un outil pour planifier des parcours sous forme d'une suite de
+Tourlocate est un outil pour documenter des parcours sous forme d'une suite de
 points sur une carte, y ajouter des photos et les partager ou les exporter sous
 forme de présentation. Il comporte trois parties :
 
